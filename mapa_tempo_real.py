@@ -987,7 +987,7 @@ html,body{font-family:'Inter','Segoe UI',sans-serif;width:100%;height:100%;overf
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
-#map-side-fabs{position:fixed;bottom:118px;right:16px;top:auto;transform:none;z-index:1002;display:flex;flex-direction:column;align-items:flex-end}
+#map-side-fabs{position:fixed;bottom:148px;right:16px;top:auto;transform:none;z-index:1002;display:flex;flex-direction:column;align-items:flex-end}
 .rota-user-fab-circle{width:58px;height:58px;border-radius:50%;border:2px solid #e2e8f0;cursor:pointer;box-shadow:0 4px 18px rgba(15,23,42,.18);background:linear-gradient(165deg,#ffffff 0%,#f8fafc 100%);display:flex;align-items:center;justify-content:center;padding:0;position:relative;font-family:inherit;transition:transform .15s,box-shadow .15s}
 .rota-user-fab-circle:hover{transform:scale(1.06);box-shadow:0 6px 22px rgba(13,148,136,.25);border-color:#99f6e4}
 .rota-user-fab-circle:active{transform:scale(.98)}
@@ -1049,11 +1049,6 @@ a.sv-pegman-link:hover{opacity:0.9}
     <div id="chart-section">
         <div class="sec-title">Acelerômetro (módulo g)</div>
         <p id="chart-highlight-info" style="display:none;font-size:11px;color:#1e293b;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;margin-bottom:8px;line-height:1.45"></p>
-        <div id="chart-map-links" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;padding:8px 10px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;font-size:11px">
-            <span style="color:#64748b;font-weight:600">Ver no mapa:</span>
-            <a id="chart-link-gmaps" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;color:#0d9488;font-weight:600;text-decoration:underline"><span style="font-size:13px">◎</span> Google Maps</a>
-            <a id="chart-link-sv" href="#" target="_blank" rel="noopener noreferrer" class="sv-pegman-link" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;font-weight:700;text-decoration:none" title="Street View"><span class="sv-pegman-icon" style="width:20px;height:24px;background:linear-gradient(180deg,#ffb74d 0%,#ff9800 35%,#f57c00 100%);border-radius:10px 10px 6px 6px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.2)"><span style="position:absolute;top:4px;left:4px;width:4px;height:4px;background:#fff;border-radius:50%"></span><span style="position:absolute;top:4px;right:4px;width:4px;height:4px;background:#fff;border-radius:50%"></span></span><span>Street View</span></a>
-        </div>
         <p style="font-size:10px;color:#94a3b8;margin-bottom:6px">Clique na <strong>linha colorida</strong> do trajeto para ver o gráfico da região.</p>
         <div id="chart-container"><canvas id="accelChart"></canvas></div>
     </div>
@@ -1081,7 +1076,7 @@ a.sv-pegman-link:hover{opacity:0.9}
     <button type="button" id="rota-user-btn-clear" style="width:100%;margin-top:8px;padding:8px 12px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#b91c1c;font-weight:600;font-size:11px;cursor:pointer">Limpar todas as rotas</button>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0">
         <div style="font-size:11px;font-weight:600;color:#475569;margin-bottom:6px">Rotas desenhadas</div>
-        <ul id="rota-user-list" style="list-style:none;max-height:220px;overflow-y:auto;margin:0;padding:0"></ul>
+        <ul id="rota-user-list" style="list-style:none;max-height:280px;overflow-y:auto;margin:0;padding:0"></ul>
     </div>
     <button type="button" id="rota-user-close" style="width:100%;margin-top:12px;padding:8px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;font-size:12px">Fechar</button>
     <div id="rota-user-msg" style="margin-top:10px;font-size:11px;min-height:1.2em;color:#64748b"></div>
@@ -1111,7 +1106,7 @@ let deviceCache={},allDevices=[],accelChart=null,chartData=[];
 const ROTA_MODO_BRUTO=false;
 
 function show(id,v){const el=document.getElementById(id);if(el)el.style.display=v?'block':'none'}
-function limparRota(){if(map){routeLayers.forEach(l=>map.removeLayer(l));if(selMarkerRoute){map.removeLayer(selMarkerRoute);selMarkerRoute=null}}routeLayers=[];hideChartMapLinks()}
+function limparRota(){if(map){routeLayers.forEach(l=>map.removeLayer(l));if(selMarkerRoute){map.removeLayer(selMarkerRoute);selMarkerRoute=null}}routeLayers=[]}
 function limparMarkers(){if(map){deviceMarkers.forEach(m=>map.removeLayer(m))}deviceMarkers=[]}
 function corParaMac(mac){if(!deviceCache[mac])deviceCache[mac]={cor:CORES[corIdx++%CORES.length]};return deviceCache[mac].cor}
 
@@ -1192,20 +1187,6 @@ function htmlRowMapasExternos(urlsMap){
     return '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0">'+
         '<a href="'+gm+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;color:#0d9488;font-weight:600;font-size:12px"><span style="font-size:14px;line-height:1">◎</span> Google Maps</a>'+
         '<a href="'+st+'" target="_blank" rel="noopener noreferrer" class="sv-pegman-link" style="display:inline-flex;align-items:center;gap:4px;color:#c2410c;font-weight:700;font-size:12px;text-decoration:none" title="Street View">'+pegmanSvgForPopup()+'<span>Street View</span></a></div>';
-}
-function hideChartMapLinks(){
-    var box=document.getElementById('chart-map-links');
-    if(!box)return;
-    box.style.display='none';
-    var a=document.getElementById('chart-link-gmaps'),b=document.getElementById('chart-link-sv');
-    if(a)a.setAttribute('href','#');
-    if(b)b.setAttribute('href','#');
-}
-function showChartMapLinks(urls){
-    var box=document.getElementById('chart-map-links'),a=document.getElementById('chart-link-gmaps'),b=document.getElementById('chart-link-sv');
-    if(!box||!a||!b||!urls)return;
-    a.href=urls.maps;b.href=urls.street;
-    box.style.display='flex';
 }
 /** Distância (m) do ponto ao segmento [a,b] — amostragem ao longo da corda (precisão suficiente para ~25 m). */
 function distPointToSegmentMeters(lat,lon,a,b){
@@ -1740,7 +1721,6 @@ function showTrechoChart(latlng,tipo,chartPts,clickedPt){
     var latMap=clickedPt&&clickedPt.lat!=null?Number(clickedPt.lat):Number(latlng.lat);
     var lonMap=clickedPt&&clickedPt.lon!=null?Number(clickedPt.lon):Number(latlng.lng);
     var urlsMap=urlsGoogleMapsExternos(latMap,lonMap);
-    if(urlsMap)showChartMapLinks(urlsMap);else hideChartMapLinks();
     var linksPop=htmlRowMapasExternos(urlsMap);
     var cid='mc-'+(++_mcC),n=chartPts.length;
     var avgMod=chartPts.reduce(function(s,p){return s+(p.modulo||0)},0)/n;
@@ -1806,7 +1786,6 @@ function showTrechoChart(latlng,tipo,chartPts,clickedPt){
 function tabDispositivos(){
     document.querySelectorAll('.panel-tab').forEach((t,i)=>t.classList.toggle('active',i===0));
     show('period-section',false);show('chart-section',false);
-    hideChartMapLinks();
     macSelecionado=null;
     if(refreshInterval){clearInterval(refreshInterval);refreshInterval=null}
     limparRota();limparMarkers();
@@ -2140,6 +2119,25 @@ function excluirRotaUsuario(rid){
     renderRotaUserList();
     var m=document.getElementById('rota-user-msg');if(m)m.textContent='Rota removida.';
 }
+function atualizarTipoRotaUsuario(rid,novoTipo){
+    if(!map)return;
+    var o=userManualRouteLayers.find(function(x){return x.id===rid});
+    if(!o)return;
+    if(novoTipo!=='Bom'&&novoTipo!=='Irregular'&&novoTipo!=='Ruim')return;
+    o.tipo=novoTipo;
+    var cor=corPorCondicao(novoTipo);
+    try{o.line.setStyle({color:cor});}catch(e){}
+    renderRotaUserList();
+    var m=document.getElementById('rota-user-msg');if(m)m.textContent='Condição da rota atualizada.';
+}
+function redesenharRotaUsuario(rid){
+    cancelRotaUserPick();
+    excluirRotaUsuario(rid);
+    var bp=document.getElementById('rota-user-btn-pick');
+    var msg=document.getElementById('rota-user-msg');
+    if(msg)msg.textContent='Marque origem e destino para a nova rota.';
+    if(bp)bp.click();
+}
 function renderRotaUserList(){
     var ul=document.getElementById('rota-user-list');
     if(!ul)return;
@@ -2148,8 +2146,25 @@ function renderRotaUserList(){
         var km=(o.dist/1000).toFixed(2);
         var lbl=o.tipo==='Bom'?'Bom':(o.tipo==='Irregular'?'Irregular':(o.tipo==='Ruim'?'Ruim':String(o.tipo)));
         var dot=corPorCondicao(o.tipo);
-        return'<li style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:12px"><span style="min-width:0"><span style="color:'+dot+';font-weight:800">●</span> '+lbl+' · <span style="color:#64748b">'+km+' km</span></span><button type="button" class="rota-user-del-btn" data-rid="'+o.id+'" style="flex-shrink:0;padding:5px 10px;font-size:11px;border-radius:6px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;cursor:pointer;font-weight:600">Excluir</button></li>';
+        var selB=o.tipo==='Bom'?' selected':'',selI=o.tipo==='Irregular'?' selected':'',selR=o.tipo==='Ruim'?' selected':'';
+        return'<li style="padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:12px">'+
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span style="color:'+dot+';font-weight:800">●</span> <span style="font-weight:600;color:#1e293b">'+lbl+'</span><span style="color:#64748b">· '+km+' km</span></div>'+
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">'+
+            '<label style="font-size:10px;color:#64748b">Condição</label>'+
+            '<select class="rota-user-tipo-sel" data-rid="'+o.id+'" title="Alterar Bom / Irregular / Ruim" style="font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;min-width:96px">'+
+            '<option value="Bom"'+selB+'>Bom</option><option value="Irregular"'+selI+'>Irregular</option><option value="Ruim"'+selR+'>Ruim</option></select>'+
+            '<button type="button" class="rota-user-redraw-btn" data-rid="'+o.id+'" title="Apaga esta rota e pede 2 cliques no mapa" style="padding:5px 8px;font-size:10px;border-radius:6px;border:1px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;cursor:pointer;font-weight:600">Redesenhar</button>'+
+            '<button type="button" class="rota-user-del-btn" data-rid="'+o.id+'" style="padding:5px 8px;font-size:10px;border-radius:6px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;cursor:pointer;font-weight:600">Excluir</button>'+
+            '</div></li>';
     }).join('');
+    ul.querySelectorAll('.rota-user-tipo-sel').forEach(function(sel){
+        sel.addEventListener('change',function(){
+            atualizarTipoRotaUsuario(Number(sel.getAttribute('data-rid')),sel.value);
+        });
+    });
+    ul.querySelectorAll('.rota-user-redraw-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){redesenharRotaUsuario(Number(btn.getAttribute('data-rid')));});
+    });
     ul.querySelectorAll('.rota-user-del-btn').forEach(function(btn){
         btn.addEventListener('click',function(){excluirRotaUsuario(Number(btn.getAttribute('data-rid')));});
     });
@@ -2173,13 +2188,15 @@ async function drawUserManualRoute(a,b,tipo,useSnap){
     userManualRouteLayers.push(entry);
     renderRotaUserList();
     pl.on('click',function(ev){
-        var u=urlsGoogleMapsExternos(midLat,midLon);
-        var badge='<span class="accel-badge '+badgeClassCondicao(tipo)+'" style="font-size:11px;padding:4px 10px">'+labelCondicao(tipo)+'</span>';
+        var t=entry.tipo,d=entry.dist,aa=entry.a,bb=entry.b,mla=entry.midLat,mlo=entry.midLon;
+        var u=urlsGoogleMapsExternos(mla,mlo);
+        var badge='<span class="accel-badge '+badgeClassCondicao(t)+'" style="font-size:11px;padding:4px 10px">'+labelCondicao(t)+'</span>';
         var html='<div style="min-width:270px;max-width:340px;padding:2px 0">'+
             '<div style="font-weight:700;font-size:14px;color:#1e293b;margin-bottom:8px;border-bottom:1px solid #e2e8f0;padding-bottom:6px">Rota definida pelo utilizador</div>'+
             '<div style="margin-bottom:8px">'+badge+'</div>'+
-            '<div style="font-size:11px;color:#475569;margin-bottom:4px"><strong>Comprimento:</strong> '+(dist/1000).toFixed(2)+' km</div>'+
-            '<div style="font-size:10px;color:#64748b;line-height:1.5;margin-bottom:4px"><strong>Origem:</strong> '+Number(a.lat).toFixed(5)+', '+Number(a.lng).toFixed(5)+'<br/><strong>Destino:</strong> '+Number(b.lat).toFixed(5)+', '+Number(b.lng).toFixed(5)+'</div>'+
+            '<div style="font-size:11px;color:#475569;margin-bottom:4px"><strong>Comprimento:</strong> '+(d/1000).toFixed(2)+' km</div>'+
+            '<div style="font-size:10px;color:#64748b;line-height:1.5;margin-bottom:4px"><strong>Origem:</strong> '+Number(aa.lat).toFixed(5)+', '+Number(aa.lng).toFixed(5)+'<br/><strong>Destino:</strong> '+Number(bb.lat).toFixed(5)+', '+Number(bb.lng).toFixed(5)+'</div>'+
+            '<div style="font-size:10px;color:#94a3b8;margin-top:6px">Edite a condição na lista ao lado ou use Redesenhar.</div>'+
             htmlRowMapasExternos(u)+'</div>';
         L.popup({maxWidth:360}).setLatLng(ev.latlng).setContent(html).openOn(map);
     });
